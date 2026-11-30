@@ -4,6 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getPerfil, esAdmin } from "@/lib/auth";
 import { AccesoForm } from "@/components/jugador/acceso-form";
+import { PasswordLoginForm } from "@/components/jugador/password-login-form";
 import { GoogleButton } from "@/components/auth/google-button";
 
 export const metadata: Metadata = {
@@ -30,7 +31,8 @@ export default async function AccesoPage() {
         />
         <h1 className="text-3xl">Ingresar</h1>
         <p className="text-sm text-efa-ash">
-          Entra con Google o con tu correo. Te llevamos a tu espacio automáticamente.
+          Entra con Google o con tu correo y contraseña. Te llevamos a tu espacio
+          automáticamente.
         </p>
       </div>
 
@@ -40,10 +42,19 @@ export default async function AccesoPage() {
         <span className="h-px flex-1 bg-efa-ash/30" />o con tu correo<span className="h-px flex-1 bg-efa-ash/30" />
       </div>
 
-      <AccesoForm />
+      <PasswordLoginForm />
+
+      <details className="mt-5 text-sm">
+        <summary className="cursor-pointer text-center font-semibold text-efa-ash hover:text-efa-bone">
+          ¿Prefieres un enlace por correo? (sin contraseña)
+        </summary>
+        <div className="mt-4">
+          <AccesoForm />
+        </div>
+      </details>
 
       <p className="mt-6 text-center text-xs text-efa-ash">
-        ¿Administrador con contraseña?{" "}
+        ¿Eres administrador?{" "}
         <Link href="/admin/login" className="font-semibold text-efa-bone hover:text-efa-red">
           Entra aquí
         </Link>
